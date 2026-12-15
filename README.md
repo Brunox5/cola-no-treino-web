@@ -22,6 +22,7 @@
 ## Sumário
 
 - [Sobre o projeto](#sobre-o-projeto)
+- [Projeto de estudo](#projeto-de-estudo)
 - [Como funciona](#como-funciona)
 - [Telas](#telas)
 - [Funcionalidades](#funcionalidades)
@@ -47,6 +48,23 @@ O Cola no Treino resolve isso em um fluxo curto:
 O foco do projeto é uma experiência de uso simples no celular, com regras de negócio claras
 (por exemplo: um treino só pode ser iniciado no dia da semana correspondente) e um código
 organizado para evoluir.
+
+## Projeto de estudo
+
+O Cola no Treino foi feito **com fins de estudo**. A base veio do bootcamp Full Stack Club, e o objetivo
+foi conhecer e se atualizar em ferramentas e versões recentes do ecossistema web, aplicando todas elas em
+um produto completo, com frontend, API e banco de dados.
+
+Ferramentas e tecnologias exploradas:
+
+- **Next.js 16 (App Router)** e **React 19**: Server Components por padrão, com Client Components só onde há interação.
+- **Tailwind CSS 4**: tokens de design e temas feitos com variáveis CSS.
+- **shadcn/ui** (Radix): componentes acessíveis e personalizáveis.
+- **Better Auth** com Google OAuth: autenticação sem middleware, com a sessão conferida em cada página protegida.
+- **Orval**: cliente da API gerado automaticamente a partir do OpenAPI.
+- **React Hook Form** e **Zod 4**: formulários com validação tipada.
+- **TypeScript** estrito, **pnpm**, **dayjs** e **nuqs**.
+- No backend ([cola-no-treino-api](https://github.com/Brunox5/cola-no-treino-api)): **Fastify 5**, **Prisma 7** com PostgreSQL, validação com Zod e documentação interativa com **Scalar**.
 
 ## Como funciona
 

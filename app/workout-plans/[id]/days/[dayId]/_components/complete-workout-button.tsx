@@ -233,20 +233,24 @@ export function CompleteWorkoutButton({
                             <Button
                               key={option.value}
                               type="button"
-                              variant="outline"
+                              variant={isSelected ? "default" : "outline"}
                               role="radio"
                               aria-checked={isSelected}
                               onClick={() => field.onChange(option.value)}
-                              className={cn(
-                                "flex h-auto flex-col gap-1 whitespace-normal rounded-xl px-2 py-3",
-                                isSelected &&
-                                  "border-primary bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary dark:border-primary dark:bg-primary/10",
-                              )}
+                              className="flex h-auto flex-col gap-1 whitespace-normal rounded-xl px-2 py-3"
                             >
-                              <span className="font-heading text-sm font-semibold">
+                              <span className="flex items-center gap-1 font-heading text-sm font-semibold">
+                                {isSelected && <Check className="size-3.5" />}
                                 {option.label}
                               </span>
-                              <span className="text-[11px] font-normal leading-tight text-muted-foreground">
+                              <span
+                                className={cn(
+                                  "text-[11px] font-normal leading-tight",
+                                  isSelected
+                                    ? "text-foreground/80"
+                                    : "text-muted-foreground",
+                                )}
+                              >
                                 {option.description}
                               </span>
                             </Button>

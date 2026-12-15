@@ -9,12 +9,7 @@ import { BottomNav } from "@/app/_components/bottom-nav";
 import { StreakBanner } from "./_components/streak-banner";
 import { StatsHeatmap } from "./_components/stats-heatmap";
 import { StatCard } from "./_components/stat-card";
-
-function formatTotalTime(totalSeconds: number): string {
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  return `${hours}h${minutes.toString().padStart(2, "0")}m`;
-}
+import { formatDuration } from "@/app/_lib/format-duration";
 
 export default async function StatsPage() {
   const session = await authClient.getSession({
@@ -89,7 +84,7 @@ export default async function StatsPage() {
 
         <StatCard
           icon={Hourglass}
-          value={formatTotalTime(totalTimeInSeconds)}
+          value={formatDuration(totalTimeInSeconds)}
           label="Tempo Total"
         />
       </div>

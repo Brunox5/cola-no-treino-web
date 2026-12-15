@@ -12,6 +12,7 @@ const YOUTUBE_ID_PATTERNS = [
 export type ExerciseVideo =
   | {
       type: "youtube";
+      videoId: string;
       embedUrl: string;
       isShort: boolean;
     }
@@ -25,6 +26,7 @@ export const getExerciseVideo = (videoUrl?: string): ExerciseVideo | null => {
     if (match) {
       return {
         type: "youtube",
+        videoId: match[1],
         embedUrl: `https://www.youtube-nocookie.com/embed/${match[1]}?rel=0&playsinline=1&loop=1&playlist=${match[1]}`,
         isShort: YOUTUBE_SHORTS_PATTERN.test(videoUrl),
       };

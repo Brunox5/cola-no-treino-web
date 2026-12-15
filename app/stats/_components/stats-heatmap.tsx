@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import type { GetStats200ConsistencyByDay } from "@/app/_lib/api/fetch-generated";
+import { CompletedDayDot } from "./completed-day-dot";
 
 interface StatsHeatmapProps {
   consistencyByDay: GetStats200ConsistencyByDay;
@@ -102,9 +103,10 @@ export function StatsHeatmap({
 
                     if (dayData?.workoutDayCompleted) {
                       return (
-                        <div
+                        <CompletedDayDot
                           key={dateStr}
-                          className="size-5 rounded-md bg-primary"
+                          date={dateStr}
+                          sessions={dayData.completedSessions}
                         />
                       );
                     }

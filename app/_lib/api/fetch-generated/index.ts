@@ -367,10 +367,36 @@ export type GetStatsParams = {
   to: string;
 };
 
+/**
+ * @nullable
+ */
+export type GetStats200ConsistencyByDayCompletedSessionsItemFeeling =
+  | (typeof GetStats200ConsistencyByDayCompletedSessionsItemFeeling)[keyof typeof GetStats200ConsistencyByDayCompletedSessionsItemFeeling]
+  | null;
+
+export const GetStats200ConsistencyByDayCompletedSessionsItemFeeling = {
+  HEAVY: "HEAVY",
+  JUST_RIGHT: "JUST_RIGHT",
+  LIGHT: "LIGHT",
+} as const;
+
+export type GetStats200ConsistencyByDayCompletedSessionsItem = {
+  id: string;
+  workoutDayName: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$ */
+  startedAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$ */
+  completedAt: string;
+  durationInSeconds: number;
+  /** @nullable */
+  feeling: GetStats200ConsistencyByDayCompletedSessionsItemFeeling;
+};
+
 export type GetStats200ConsistencyByDay = {
   [key: string]: {
     workoutDayCompleted: boolean;
     workoutDayStarted: boolean;
+    completedSessions: GetStats200ConsistencyByDayCompletedSessionsItem[];
   };
 };
 
