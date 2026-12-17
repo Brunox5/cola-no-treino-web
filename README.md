@@ -95,7 +95,7 @@ Entrada com a conta Google. A página usa a identidade visual do app como fundo 
 sessão ativa, redireciona direto para a home.
 
 <p align="center">
-  <img src="docs/screenshots/login.jpg" alt="Tela de login com o letreiro neon Cola no Treino e o botão Fazer login com Google" width="320" />
+  <img src="docs/screenshots/login.jpg" alt="Tela de login com o letreiro neon Cola no Treino e o botão Entrar com Google" width="320" />
 </p>
 
 ### Onboarding
@@ -127,10 +127,10 @@ Sequência de dias, mapa de consistência dos últimos meses, taxa de conclusão
 ### Temas
 
 O visual usa variáveis CSS e troca de tema pelo atributo `data-theme`. Há duas paletas
-(azul e rosa/roxo), incluindo o vídeo de conclusão de cada uma.
+(ciano e rosa neon sobre fundo de concreto), incluindo o vídeo de conclusão de cada uma.
 
 <p align="center">
-  <img src="docs/screenshots/temas.jpg" alt="Home e tela de conclusão nos temas azul e rosa" />
+  <img src="docs/screenshots/temas.jpg" alt="Home e tela de conclusão nos temas ciano e rosa" />
 </p>
 
 > As telas acima foram capturadas com dados de demonstração.
@@ -146,7 +146,7 @@ O visual usa variáveis CSS e troca de tema pelo atributo `data-theme`. Há duas
 - **Tela de conclusão animada** (vídeo em loop) e retorno à home com o treino marcado como finalizado.
 - **Estatísticas**: sequência atual, mapa de consistência, treinos concluídos, taxa de conclusão e tempo total.
 - **Perfil** com as medidas informadas no onboarding.
-- **Tema azul e rosa** com cartões em estilo "vidro".
+- **Visual concreto e neon**, com tema ciano e tema rosa, fonte de letreiro nos títulos e superfícies chapadas.
 
 ## Arquitetura do frontend
 
@@ -159,7 +159,7 @@ Decisões que guiam o código:
   funções e tipos TypeScript. Isso mantém front e back sincronizados e evita tipagem manual de respostas.
 - **Autenticação sem middleware.** Cada página protegida valida a sessão e redireciona para `/auth`
   quando necessário; a página de login redireciona para `/` se já houver sessão.
-- **Design tokens.** Cores, vidro, brilhos e animações ficam em variáveis CSS (oklch) em
+- **Design tokens.** Cores, brilhos de neon e animações ficam em variáveis CSS (oklch) em
   `app/globals.css`; os componentes usam apenas tokens do tema.
 - **Componentes pequenos e reutilizáveis**, um por arquivo, com [shadcn/ui](https://ui.shadcn.com) como base.
 - **Datas com dayjs**, evitando formatação nativa espalhada pelo código.
@@ -240,7 +240,7 @@ docs/screenshots/       # imagens usadas neste README
 
 ## Próximos passos
 
-- Escolha do tema (azul ou rosa) no perfil do usuário.
+- Escolha do tema (ciano ou rosa) no perfil do usuário.
 - Ajuste automático de carga e repetições com base na sensação informada em cada treino.
 - Histórico completo de treinos e evolução por exercício.
 - Assistente de treino com IA (a rota existe na API e está desativada na interface).
