@@ -9,14 +9,16 @@ interface BottomNavTodayButtonProps {
 
 export function BottomNavTodayButton({ href }: BottomNavTodayButtonProps) {
   return (
-    <Button
-      asChild
-      size="icon"
-      className="size-14 rounded-full bg-highlight text-highlight-foreground shadow-md hover:bg-highlight/90 transition-transform duration-200 hover:scale-105 active:scale-90 [&:active_svg]:-rotate-45 [&_svg]:transition-transform [&_svg]:duration-200"
-    >
-      <Link href={href} aria-label="Treino de hoje">
-        <Dumbbell className="size-6" />
-      </Link>
-    </Button>
+    <div className="flex flex-1 justify-center">
+      <Button
+        asChild
+        size="icon"
+        className="-mt-5 mb-3 size-14 rounded-md bg-primary text-primary-foreground transition-transform duration-200 hover:scale-105 active:scale-90 [&:active_svg]:-rotate-45 [&_svg]:transition-transform [&_svg]:duration-200"
+      >
+        <Link href={href} aria-label="Treino de hoje">
+          <Dumbbell className="size-6" />
+        </Link>
+      </Button>
+    </div>
   );
 }

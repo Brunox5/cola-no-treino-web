@@ -1,3 +1,7 @@
+import { Check } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
 interface ConsistencySquareProps {
   completed: boolean;
   started: boolean;
@@ -9,17 +13,17 @@ export function ConsistencySquare({
   started,
   isToday,
 }: ConsistencySquareProps) {
-  if (completed) {
-    return <div className="size-5 rounded-md bg-primary" />;
-  }
-
-  if (started) {
-    return <div className="size-5 rounded-md bg-primary/20" />;
-  }
-
-  if (isToday) {
-    return <div className="size-5 rounded-md border-[1.6px] border-primary" />;
-  }
-
-  return <div className="size-5 rounded-md border border-border" />;
+  return (
+    <div
+      className={cn(
+        "flex aspect-square w-full items-center justify-center rounded-sm border",
+        completed && "border-primary bg-primary text-primary-foreground",
+        !completed && started && "border-primary/40 bg-primary/20",
+        !completed && !started && isToday && "border-2 border-primary",
+        !completed && !started && !isToday && "border-border bg-card",
+      )}
+    >
+      {completed && <Check className="size-5" strokeWidth={3.5} aria-hidden />}
+    </div>
+  );
 }

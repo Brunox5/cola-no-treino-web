@@ -76,19 +76,13 @@ function buildMonthGroups(today: dayjs.Dayjs): MonthGroup[] {
   return monthGroups;
 }
 
-export function StatsHeatmap({
-  consistencyByDay,
-  today,
-}: StatsHeatmapProps) {
+export function StatsHeatmap({ consistencyByDay, today }: StatsHeatmapProps) {
   const monthGroups = buildMonthGroups(today);
 
   return (
-    <div className="flex gap-1 glass-card overflow-x-auto rounded-xl border border-border p-5">
+    <div className="flex gap-1 surface-card overflow-x-auto rounded-xl border border-border p-5">
       {monthGroups.map((group) => (
-        <div
-          key={group.label}
-          className="flex flex-col gap-1.5"
-        >
+        <div key={group.label} className="flex flex-col gap-1.5">
           <p className="font-heading text-xs text-muted-foreground">
             {group.label}
           </p>

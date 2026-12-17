@@ -19,16 +19,18 @@ export const SignInWithGoogle = () => {
   return (
     <Button
       onClick={handleGoogleLogin}
-      className="h-[38px] rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+      className="h-12 w-full gap-3 text-base font-semibold"
     >
-      <Image
-        src="/google-icon.svg"
-        alt=""
-        width={16}
-        height={16}
-        className="shrink-0"
-      />
-      Fazer login com Google
+      <span className="flex size-6 items-center justify-center rounded-sm bg-foreground">
+        <Image
+          src="/google-icon.svg"
+          alt=""
+          width={16}
+          height={16}
+          className="shrink-0"
+        />
+      </span>
+      Entrar com Google
     </Button>
   );
 };

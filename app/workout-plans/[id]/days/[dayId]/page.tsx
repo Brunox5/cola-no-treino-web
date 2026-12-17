@@ -8,7 +8,7 @@ import {
 } from "@/app/_lib/api/fetch-generated";
 import dayjs from "dayjs";
 import Image from "next/image";
-import { Calendar, Timer, Dumbbell } from "lucide-react";
+import { Timer, Dumbbell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BottomNav } from "@/app/_components/bottom-nav";
 import { resolveWorkoutCoverImage } from "@/app/_lib/workout-cover-images";
@@ -18,16 +18,6 @@ import { StartWorkoutButton } from "./_components/start-workout-button";
 import { CompleteWorkoutButton } from "./_components/complete-workout-button";
 import { formatWorkoutDuration } from "./_lib/format-workout-duration";
 import { WORKOUT_FEELING_OPTIONS } from "./_lib/workout-feeling";
-
-const WEEKDAY_LABELS: Record<string, string> = {
-  MONDAY: "SEGUNDA",
-  TUESDAY: "TERÇA",
-  WEDNESDAY: "QUARTA",
-  THURSDAY: "QUINTA",
-  FRIDAY: "SEXTA",
-  SATURDAY: "SÁBADO",
-  SUNDAY: "DOMINGO",
-};
 
 const WEEKDAY_TITLE_LABELS: Record<string, string> = {
   MONDAY: "Segunda",
@@ -89,19 +79,19 @@ export default async function WorkoutDayPage({
   )?.label;
 
   return (
-    <div className="flex min-h-svh flex-col pb-24">
+    <div className="flex min-h-svh flex-col pb-28">
       <div className="flex items-center justify-between px-5 py-4">
         <BackButton />
-        <h1 className="font-heading text-lg font-semibold text-foreground">
+        <h1 className="font-display text-xl text-foreground">
           {hasInProgressSession || hasCompletedSession
-            ? "Treino de Hoje"
+            ? "Treino de hoje"
             : WEEKDAY_TITLE_LABELS[weekDay]}
         </h1>
-        <div className="size-6" />
+        <div className="size-9" />
       </div>
 
       <div className="px-5">
-        <div className="relative flex h-[200px] w-full flex-col items-start justify-between overflow-hidden rounded-xl p-5">
+        <div className="relative flex min-h-[260px] w-full flex-col overflow-hidden rounded-lg p-4">
           {coverImageSrc && (
             <Image
               src={coverImageSrc}
@@ -110,35 +100,22 @@ export default async function WorkoutDayPage({
               className="pointer-events-none object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-scrim/40" />
+          <div className="absolute inset-0 bg-linear-to-t from-scrim/95 via-scrim/60 to-scrim/10" />
 
-          <div className="relative">
-            <div className="flex items-center gap-1 rounded-full bg-on-image/16 px-2.5 py-1.5 backdrop-blur-sm">
-              <Calendar className="size-3.5 text-on-image" />
-              <span className="font-heading text-xs font-semibold uppercase text-on-image">
-                {WEEKDAY_LABELS[weekDay]}
-              </span>
-            </div>
-          </div>
-
-          <div className="relative flex w-full items-end justify-between">
+          <div className="relative mt-auto flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <h2 className="font-heading text-2xl font-semibold leading-[1.05] text-on-image">
+              <h2 className="font-display text-[26px] leading-[1.05] text-on-image">
                 {name}
               </h2>
-              <div className="flex items-start gap-2">
-                <div className="flex items-center gap-1">
-                  <Timer className="size-3.5 text-on-image/70" />
-                  <span className="font-heading text-xs text-on-image/70">
-                    {durationInMinutes}min
-                  </span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Dumbbell className="size-3.5 text-on-image/70" />
-                  <span className="font-heading text-xs text-on-image/70">
-                    {exercises.length} exercícios
-                  </span>
-                </div>
+              <div className="flex items-center gap-4 text-sm font-medium text-on-image/80">
+                <span className="flex items-center gap-1.5">
+                  <Timer className="size-4" />
+                  {durationInMinutes} min
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Dumbbell className="size-4" />
+                  {exercises.length} exercícios
+                </span>
               </div>
             </div>
 
@@ -150,20 +127,20 @@ export default async function WorkoutDayPage({
             )}
             {!hasInProgressSession && !hasCompletedSession && !isToday && (
               <Button
-                variant="ghost"
+                variant="outline"
                 disabled
-                className="rounded-full px-4 py-2 font-heading text-sm font-semibold text-on-image/70 hover:bg-transparent hover:text-on-image/70"
+                className="h-11 w-full bg-scrim/60 font-semibold text-on-image"
               >
                 Disponível só no dia do treino
               </Button>
             )}
             {hasCompletedSession && (
               <Button
-                variant="ghost"
+                variant="outline"
                 disabled
-                className="rounded-full px-4 py-2 font-heading text-sm font-semibold text-on-image/70 hover:bg-transparent hover:text-on-image/70"
+                className="h-11 w-full bg-scrim/60 font-semibold text-on-image"
               >
-                Concluído!
+                Treino concluído
               </Button>
             )}
           </div>
@@ -171,30 +148,29 @@ export default async function WorkoutDayPage({
       </div>
 
       {completedSession?.durationInSeconds !== undefined && (
-        <div className="flex flex-wrap items-center gap-2 px-5 pt-4">
-          <span className="flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 font-heading text-xs font-semibold uppercase text-muted-foreground">
-            <Timer className="size-3.5" />
+        <div className="flex items-center gap-4 px-5 pt-4 text-sm font-semibold">
+          <span className="flex items-center gap-1.5 text-muted-foreground">
+            <Timer className="size-4" />
             {formatWorkoutDuration(completedSession.durationInSeconds)}
           </span>
           {completedFeelingLabel && (
-            <span className="rounded-full bg-primary/10 px-2.5 py-1 font-heading text-xs font-semibold uppercase text-primary">
-              {completedFeelingLabel}
-            </span>
+            <span className="text-primary">{completedFeelingLabel}</span>
           )}
         </div>
       )}
 
-      <div className="flex flex-col gap-3 px-5 pt-5">
+      <ol className="flex flex-col px-5 pt-4">
         {exercises
           .sort((a, b) => a.order - b.order)
-          .map((exercise) => (
+          .map((exercise, index) => (
             <ExerciseCard
               key={exercise.id}
               exercise={exercise}
+              position={index + 1}
               canMarkStatus={hasInProgressSession}
             />
           ))}
-      </div>
+      </ol>
 
       {hasInProgressSession && inProgressSession && (
         <div className="px-5 pt-5">

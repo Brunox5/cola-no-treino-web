@@ -6,9 +6,9 @@ import { getHomeData, getUserTrainData } from "./_lib/api/fetch-generated";
 import dayjs from "dayjs";
 import Image from "next/image";
 import Link from "next/link";
-import { Flame } from "lucide-react";
 import { BottomNav } from "./_components/bottom-nav";
 import { ConsistencyTracker } from "./_components/consistency-tracker";
+import { StreakCounter } from "./_components/streak-counter";
 import { WorkoutDayCard } from "./_components/workout-day-card";
 
 export default async function Home() {
@@ -41,8 +41,8 @@ export default async function Home() {
   const userName = session.data.user.name?.split(" ")[0] ?? "";
 
   return (
-    <div className="flex min-h-svh animate-in flex-col pb-24 duration-500 fade-in">
-      <div className="relative flex h-[296px] shrink-0 flex-col items-start justify-between overflow-hidden rounded-b-[20px] px-5 pb-10 pt-5">
+    <div className="flex min-h-svh animate-in flex-col pb-28 duration-500 fade-in">
+      <div className="relative flex h-[320px] shrink-0 flex-col justify-between overflow-hidden px-5 pb-6 pt-5">
         <div className="absolute inset-0" aria-hidden="true">
           <Image
             src="/covers/banner-home.jpg"
@@ -51,74 +51,55 @@ export default async function Home() {
             className="object-cover"
             priority
           />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(243deg, rgba(0,0,0,0) 34%, rgb(0,0,0) 100%)",
-            }}
-          />
+          <div className="absolute inset-0 bg-linear-to-t from-scrim/95 via-scrim/25 to-scrim/10" />
         </div>
 
-        <p
-          className="relative text-[22px] uppercase leading-[1.15] text-on-image"
-          style={{ fontFamily: "var(--font-anton)" }}
-        >
+        <p className="relative font-display text-xl leading-[1.15] text-on-image">
           {APP_NAME}
         </p>
 
-        <div className="relative flex w-full items-end justify-between">
-          <div className="flex flex-col gap-1.5">
-            <h1 className="font-heading text-2xl font-semibold leading-[1.05] text-on-image">
+        <div className="relative flex items-end justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-on-image/80">Bora treinar hoje?</p>
+            <h1 className="font-display text-[32px] leading-none text-on-image">
               Olá, {userName}
             </h1>
-            <p className="font-heading text-sm leading-[1.15] text-on-image/70">
-              Bora treinar hoje?
-            </p>
           </div>
-          <div className="rounded-full bg-primary px-4 py-2">
-            <span className="font-heading text-sm font-semibold text-primary-foreground">
-              Bora!
-            </span>
-          </div>
+          <StreakCounter value={workoutStreak} />
         </div>
+
+        <div
+          className="neon-line absolute inset-x-0 bottom-0 h-0.5"
+          aria-hidden="true"
+        />
       </div>
 
-      <div className="flex flex-col gap-3 px-5 pt-5">
-        <div className="flex items-center justify-between">
-          <h2 className="font-heading text-lg font-semibold text-foreground">
-            Consistência
-          </h2>
-          <Link href="/stats" className="font-heading text-xs text-primary">
+      <div className="flex flex-col gap-4 px-5 pt-7">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-display text-xl text-foreground">Consistência</h2>
+          <Link
+            href="/stats"
+            className="text-sm font-semibold text-primary hover:underline"
+          >
             Ver histórico
           </Link>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="glass-card flex-1 rounded-xl border border-border p-5">
-            <ConsistencyTracker
-              consistencyByDay={consistencyByDay}
-              today={today}
-            />
-          </div>
-          <div className="flex items-center gap-2 self-stretch rounded-xl bg-streak px-5 py-2">
-            <Flame className="size-5 text-streak-foreground" />
-            <span className="font-heading text-base font-semibold text-foreground">
-              {workoutStreak}
-            </span>
-          </div>
-        </div>
+        <ConsistencyTracker consistencyByDay={consistencyByDay} today={today} />
       </div>
 
       {todayWorkoutDay && (
-        <div className="flex flex-col gap-3 p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-heading text-lg font-semibold text-foreground">
-              Treino de Hoje
+        <div className="flex flex-col gap-4 px-5 pt-8">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-display text-xl text-foreground">
+              Treino de hoje
             </h2>
-            <button className="font-heading text-xs text-primary">
+            <Link
+              href={`/workout-plans/${homeData.data.activeWorkoutPlanId}`}
+              className="text-sm font-semibold text-primary hover:underline"
+            >
               Ver treinos
-            </button>
+            </Link>
           </div>
 
           <Link

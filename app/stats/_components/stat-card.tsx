@@ -8,7 +8,7 @@ interface StatCardProps {
 
 export function StatCard({ icon: Icon, value, label }: StatCardProps) {
   return (
-    <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 glass-card">
+    <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 surface-card">
       <div className="rounded-full bg-primary/8 p-2.5">
         <Icon className="size-4 text-primary" />
       </div>
@@ -16,9 +16,7 @@ export function StatCard({ icon: Icon, value, label }: StatCardProps) {
         <p className="font-heading text-2xl font-semibold leading-[1.15] text-foreground">
           {value}
         </p>
-        <p className="font-heading text-xs text-muted-foreground">
-          {label}
-        </p>
+        <p className="font-heading text-xs text-muted-foreground">{label}</p>
       </div>
     </div>
   );

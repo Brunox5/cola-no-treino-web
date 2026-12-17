@@ -43,10 +43,7 @@ export default async function ProfilePage() {
   return (
     <div className="flex min-h-svh flex-col pb-24">
       <div className="flex h-[56px] items-center px-5">
-        <p
-          className="text-[22px] uppercase leading-[1.15] text-foreground"
-          style={{ fontFamily: "var(--font-anton)" }}
-        >
+        <p className="font-display text-xl leading-[1.15] text-foreground">
           {APP_NAME}
         </p>
       </div>
@@ -72,7 +69,7 @@ export default async function ProfilePage() {
         </div>
 
         <div className="grid w-full grid-cols-2 gap-3">
-          <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 glass-card">
+          <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 surface-card">
             <div className="flex items-center rounded-full bg-primary/8 p-[9px]">
               <Weight className="size-4 text-primary" />
             </div>
@@ -86,7 +83,7 @@ export default async function ProfilePage() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 glass-card">
+          <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 surface-card">
             <div className="flex items-center rounded-full bg-primary/8 p-[9px]">
               <Ruler className="size-4 text-primary" />
             </div>
@@ -100,7 +97,7 @@ export default async function ProfilePage() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 glass-card">
+          <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 surface-card">
             <div className="flex items-center rounded-full bg-primary/8 p-[9px]">
               <BicepsFlexed className="size-4 text-primary" />
             </div>
@@ -114,7 +111,7 @@ export default async function ProfilePage() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 glass-card">
+          <div className="flex flex-col items-center gap-5 rounded-xl border border-border p-5 surface-card">
             <div className="flex items-center rounded-full bg-primary/8 p-[9px]">
               <User className="size-4 text-primary" />
             </div>

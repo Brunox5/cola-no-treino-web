@@ -29,33 +29,35 @@ export async function BottomNav({ activePage = "home" }: BottomNavProps) {
   return (
     <nav
       data-slot="bottom-nav"
-      className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-center gap-6 rounded-t-[20px] border border-border bg-background px-6 py-4"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background"
     >
-      <BottomNavItem
-        href="/"
-        label="Início"
-        icon={House}
-        isActive={activePage === "home"}
-      />
-      <BottomNavItem
-        href={planHref}
-        label="Calendário"
-        icon={Calendar}
-        isActive={activePage === "calendar"}
-      />
-      <BottomNavTodayButton href={todayHref} />
-      <BottomNavItem
-        href="/stats"
-        label="Estatísticas"
-        icon={ChartNoAxesColumn}
-        isActive={activePage === "stats"}
-      />
-      <BottomNavItem
-        href="/profile"
-        label="Perfil"
-        icon={UserRound}
-        isActive={activePage === "profile"}
-      />
+      <div className="mx-auto flex max-w-[480px] items-end justify-between px-2">
+        <BottomNavItem
+          href="/"
+          label="Início"
+          icon={House}
+          isActive={activePage === "home"}
+        />
+        <BottomNavItem
+          href={planHref}
+          label="Plano"
+          icon={Calendar}
+          isActive={activePage === "calendar"}
+        />
+        <BottomNavTodayButton href={todayHref} />
+        <BottomNavItem
+          href="/stats"
+          label="Evolução"
+          icon={ChartNoAxesColumn}
+          isActive={activePage === "stats"}
+        />
+        <BottomNavItem
+          href="/profile"
+          label="Perfil"
+          icon={UserRound}
+          isActive={activePage === "profile"}
+        />
+      </div>
     </nav>
   );
 }

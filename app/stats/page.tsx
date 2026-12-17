@@ -2,7 +2,11 @@ import { redirect } from "next/navigation";
 import { authClient } from "@/app/_lib/auth-client";
 import { APP_NAME } from "@/app/_lib/brand";
 import { headers } from "next/headers";
-import { getStats, getHomeData, getUserTrainData } from "@/app/_lib/api/fetch-generated";
+import {
+  getStats,
+  getHomeData,
+  getUserTrainData,
+} from "@/app/_lib/api/fetch-generated";
 import dayjs from "dayjs";
 import { CircleCheck, CirclePercent, Hourglass } from "lucide-react";
 import { BottomNav } from "@/app/_components/bottom-nav";
@@ -50,10 +54,7 @@ export default async function StatsPage() {
   return (
     <div className="flex min-h-svh flex-col pb-24">
       <div className="flex h-14 items-center px-5">
-        <p
-          className="text-[22px] uppercase leading-[1.15] text-foreground"
-          style={{ fontFamily: "var(--font-anton)" }}
-        >
+        <p className="font-display text-xl leading-[1.15] text-foreground">
           {APP_NAME}
         </p>
       </div>

@@ -29,13 +29,13 @@ export function ExerciseStatusButtons({
       <Button
         type="button"
         variant="outline"
-        size="icon-sm"
+        size="icon"
         aria-label={`Marcar ${exerciseName} como feito`}
         aria-pressed={isDone}
         disabled={isDisabled}
         onClick={() => onToggle("done")}
         className={cn(
-          "rounded-full border-success text-success hover:bg-success/10 hover:text-success dark:border-success",
+          "size-10 border-success text-success hover:bg-success/10 hover:text-success dark:border-success",
           isDone &&
             "bg-success text-success-foreground hover:bg-success/90 hover:text-success-foreground dark:bg-success dark:hover:bg-success/90",
         )}
@@ -45,13 +45,13 @@ export function ExerciseStatusButtons({
       <Button
         type="button"
         variant="outline"
-        size="icon-sm"
+        size="icon"
         aria-label={`Marcar ${exerciseName} como não concluído`}
         aria-pressed={isFailed}
         disabled={isDisabled}
         onClick={() => onToggle("failed")}
         className={cn(
-          "rounded-full border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive dark:border-destructive",
+          "size-10 border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive dark:border-destructive",
           isFailed &&
             "bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:text-destructive-foreground dark:bg-destructive dark:hover:bg-destructive/90",
         )}

@@ -29,18 +29,22 @@ export default async function AuthPage() {
 
         <div className="flex-1" />
 
-        <div className="relative z-10 flex flex-col items-center gap-15 rounded-t-[20px] bg-background px-5 pb-10 pt-12">
-          <div className="flex w-full flex-col items-center gap-6">
-            <h1 className="w-full text-center font-heading text-[32px] font-semibold leading-[1.05] text-foreground">
-              O app que vai transformar a forma como você treina.
-            </h1>
+        <div className="relative z-10 flex flex-col gap-8 bg-background px-5 pb-10 pt-9">
+          <div
+            className="neon-line absolute inset-x-0 top-0 h-0.5"
+            aria-hidden="true"
+          />
 
+          <h1 className="font-display text-[26px] leading-[1.15] text-foreground">
+            O app que vai transformar a forma como você treina.
+          </h1>
+
+          <div className="flex flex-col gap-4">
             <SignInWithGoogle />
+            <p className="text-xs leading-[1.4] text-muted-foreground">
+              ©2026 Copyright {APP_NAME}. Todos os direitos reservados
+            </p>
           </div>
-
-          <p className="text-center font-heading text-xs leading-[1.4] text-foreground/70">
-            ©2026 Copyright {APP_NAME}. Todos os direitos reservados
-          </p>
         </div>
       </div>
     </div>

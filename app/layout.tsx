@@ -1,28 +1,19 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Anton, Geist, Geist_Mono, Inter_Tight } from "next/font/google";
+import { Barlow, Graduate } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Chat } from "@/app/_components/chat";
 import { APP_NAME } from "@/app/_lib/brand";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const barlow = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
-  subsets: ["latin"],
-});
-
-const anton = Anton({
-  variable: "--font-anton",
+const graduate = Graduate({
+  variable: "--font-graduate",
   subsets: ["latin"],
   weight: "400",
 });
@@ -39,9 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="male">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${interTight.variable} ${anton.variable} antialiased`}
-      >
+      <body className={`${barlow.variable} ${graduate.variable} antialiased`}>
         <NuqsAdapter>
           {children}
           <Suspense>

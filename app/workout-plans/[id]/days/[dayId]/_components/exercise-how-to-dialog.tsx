@@ -36,12 +36,12 @@ export function ExerciseHowToDialog({ exercise }: ExerciseHowToDialogProps) {
           variant="ghost"
           size="sm"
           aria-label={`Como fazer ${exercise.name}`}
-          className="h-auto shrink-0 px-2 py-1 font-heading text-xs font-semibold text-primary"
+          className="h-auto shrink-0 px-1 py-1 text-sm font-semibold text-primary"
         >
           Como fazer
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[90svh] overflow-y-auto rounded-2xl">
+      <DialogContent className="max-h-[90svh] overflow-y-auto rounded-lg">
         <DialogHeader className="text-left">
           <DialogTitle className="pr-6 font-heading">
             {exercise.name}
@@ -70,7 +70,7 @@ export function ExerciseHowToDialog({ exercise }: ExerciseHowToDialogProps) {
         <ExerciseHowToList title="Dicas" items={catalogExercise?.tips ?? []} />
 
         {!video && (
-          <Button asChild variant="outline" className="w-full rounded-full">
+          <Button asChild variant="outline" className="w-full">
             <a
               href={buildYoutubeSearchUrl(exercise.name)}
               target="_blank"

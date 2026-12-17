@@ -26,10 +26,9 @@ interface CompletedDayDotProps {
 }
 
 export function CompletedDayDot({ date, sessions }: CompletedDayDotProps) {
-  const formattedDate = dayjs(date)
-    .locale("pt-br")
-    .format("dddd, D [de] MMMM");
-  const dateLabel = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+  const formattedDate = dayjs(date).locale("pt-br").format("dddd, D [de] MMMM");
+  const dateLabel =
+    formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
 
   return (
     <Dialog>
@@ -43,12 +42,8 @@ export function CompletedDayDot({ date, sessions }: CompletedDayDotProps) {
       </DialogTrigger>
       <DialogContent className="max-h-[90svh] overflow-y-auto rounded-2xl">
         <DialogHeader className="text-left">
-          <DialogTitle className="pr-6 font-heading">
-            {dateLabel}
-          </DialogTitle>
-          <DialogDescription>
-            Treino do dia
-          </DialogDescription>
+          <DialogTitle className="pr-6 font-heading">{dateLabel}</DialogTitle>
+          <DialogDescription>Treino do dia</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-3">
@@ -60,7 +55,7 @@ export function CompletedDayDot({ date, sessions }: CompletedDayDotProps) {
             return (
               <div
                 key={session.id}
-                className="glass-card flex flex-col gap-4 rounded-xl border border-border p-4"
+                className="surface-card flex flex-col gap-4 rounded-xl border border-border p-4"
               >
                 <div className="flex items-center gap-3">
                   <div className="rounded-full bg-primary/8 p-2.5">

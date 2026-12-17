@@ -80,10 +80,7 @@ export default async function WorkoutPlanPage({
           />
         </div>
 
-        <p
-          className="relative text-[22px] uppercase leading-[1.15] text-on-image"
-          style={{ fontFamily: "var(--font-anton)" }}
-        >
+        <p className="relative font-display text-xl leading-[1.15] text-on-image">
           {APP_NAME}
         </p>
 

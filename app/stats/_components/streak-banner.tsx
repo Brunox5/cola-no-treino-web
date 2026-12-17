@@ -11,7 +11,7 @@ export function StreakBanner({ workoutStreak }: StreakBannerProps) {
   const dayLabel = workoutStreak === 1 ? "dia" : "dias";
 
   return (
-    <div className="glass-card relative flex flex-col items-center justify-center gap-6 overflow-hidden rounded-xl border border-border px-5 py-10">
+    <div className="surface-card relative flex flex-col items-center justify-center gap-6 overflow-hidden rounded-xl border border-border px-5 py-10">
       {hasStreak && (
         <div
           className="pointer-events-none absolute inset-0 bg-linear-to-b from-primary/25 via-transparent to-transparent"

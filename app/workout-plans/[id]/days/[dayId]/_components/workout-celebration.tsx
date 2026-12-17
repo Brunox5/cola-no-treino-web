@@ -112,7 +112,7 @@ export function WorkoutCelebration({
             <Button
               onClick={handleContinue}
               disabled={isLeaving}
-              className="h-[54px] w-full animate-celebration-rise rounded-2xl font-heading text-base font-semibold [animation-delay:0.4s]"
+              className="h-[54px] w-full animate-celebration-rise font-heading text-base font-semibold [animation-delay:0.4s]"
             >
               Continuar
             </Button>

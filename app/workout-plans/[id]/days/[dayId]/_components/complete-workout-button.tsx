@@ -162,14 +162,11 @@ export function CompleteWorkoutButton({
     <>
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogTrigger asChild>
-          <Button
-            variant="outline"
-            className="w-full rounded-full py-3 font-heading text-sm font-semibold"
-          >
+          <Button className="h-12 w-full text-base font-semibold">
             Marcar como concluído
           </Button>
         </DialogTrigger>
-        <DialogContent className="rounded-2xl">
+        <DialogContent className="rounded-lg">
           <DialogHeader className="text-left">
             <DialogTitle className="font-heading">
               Treino finalizado!
@@ -195,16 +192,16 @@ export function CompleteWorkoutButton({
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-success">
+                <span className="flex items-center gap-1 rounded-sm bg-success/10 px-2.5 py-1 text-success">
                   <Check className="size-3.5" />
                   {doneCount} feitos
                 </span>
-                <span className="flex items-center gap-1 rounded-full bg-destructive/10 px-2.5 py-1 text-destructive">
+                <span className="flex items-center gap-1 rounded-sm bg-destructive/10 px-2.5 py-1 text-destructive">
                   <Minus className="size-3.5" />
                   {failedCount} não conseguiu
                 </span>
                 {pendingCount > 0 && (
-                  <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">
+                  <span className="rounded-sm bg-muted px-2.5 py-1 text-muted-foreground">
                     {pendingCount} sem marcação
                   </span>
                 )}
@@ -273,7 +270,7 @@ export function CompleteWorkoutButton({
                 <Button
                   type="submit"
                   disabled={isPending}
-                  className="w-full rounded-full font-heading font-semibold"
+                  className="w-full font-semibold"
                 >
                   {isPending ? "Salvando..." : "Salvar e concluir"}
                 </Button>

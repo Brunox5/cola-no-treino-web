@@ -1,6 +1,6 @@
 "use client";
 
-import { Timer, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 
 import type { GetWorkoutDay200ExercisesItem } from "@/app/_lib/api/fetch-generated";
 import { cn } from "@/lib/utils";
@@ -11,48 +11,58 @@ import { ExerciseStatusButtons } from "./exercise-status-buttons";
 
 interface ExerciseCardProps {
   exercise: GetWorkoutDay200ExercisesItem;
+  position: number;
   canMarkStatus: boolean;
 }
 
-export function ExerciseCard({ exercise, canMarkStatus }: ExerciseCardProps) {
+export function ExerciseCard({
+  exercise,
+  position,
+  canMarkStatus,
+}: ExerciseCardProps) {
   const hasDuration = exercise.durationInSeconds !== undefined;
   const { status, toggleStatus } = useExerciseStatus(exercise.id);
+  const effort = hasDuration
+    ? `${exercise.sets} × ${exercise.durationInSeconds}s`
+    : `${exercise.sets} × ${exercise.reps}`;
 
   return (
-    <div
+    <li
       className={cn(
-        "glass-card flex items-start justify-between gap-3 rounded-xl border border-border p-5 transition-colors duration-300",
-        status === "done" &&
-          "animate-exercise-done border-success bg-success/10",
-        status === "failed" &&
-          "animate-exercise-failed border-destructive bg-destructive/10",
+        "relative flex items-start gap-4 border-b border-border py-5 pl-4 transition-colors duration-300",
+        status === "done" && "animate-exercise-done bg-success/10",
+        status === "failed" && "animate-exercise-failed bg-destructive/10",
       )}
     >
-      <div className="flex min-w-0 flex-col gap-3">
-        <span className="font-heading text-base font-semibold text-foreground">
+      <span
+        className={cn(
+          "absolute inset-y-0 left-0 w-1 transition-colors duration-300",
+          status === "done" && "bg-success",
+          status === "failed" && "bg-destructive",
+        )}
+        aria-hidden="true"
+      />
+      <span
+        className="w-6 shrink-0 pt-0.5 font-display text-xl leading-none text-muted-foreground"
+        aria-hidden="true"
+      >
+        {position}
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <span className="text-lg leading-[1.15] font-semibold text-foreground">
           {exercise.name}
         </span>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full bg-muted px-2.5 py-1 font-heading text-xs font-semibold uppercase text-muted-foreground">
-            {exercise.sets} séries
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="font-display text-xl leading-none text-foreground">
+            {effort}
           </span>
-          {hasDuration ? (
-            <span className="flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 font-heading text-xs font-semibold uppercase text-muted-foreground">
-              <Timer className="size-3.5" />
-              {exercise.durationInSeconds}s
-            </span>
-          ) : (
-            <span className="rounded-full bg-muted px-2.5 py-1 font-heading text-xs font-semibold uppercase text-muted-foreground">
-              {exercise.reps} reps
-            </span>
-          )}
-          <span className="flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 font-heading text-xs font-semibold uppercase text-muted-foreground">
+          <span className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
             <Zap className="size-3.5" />
-            {exercise.restTimeInSeconds}s
+            {exercise.restTimeInSeconds}s de descanso
           </span>
         </div>
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-2">
+      <div className="flex shrink-0 flex-col items-end gap-2 pr-1">
         <ExerciseHowToDialog exercise={exercise} />
         <ExerciseStatusButtons
           status={status}
@@ -61,6 +71,6 @@ export function ExerciseCard({ exercise, canMarkStatus }: ExerciseCardProps) {
           onToggle={toggleStatus}
         />
       </div>
-    </div>
+    </li>
   );
 }
